@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* BacLib V1 - Design SaaS moderne professionnel */
+    --background: 0 0% 100%;
+    --foreground: 224 71% 4%;
+    
+    /* Surface avec légère teinte */
+    --surface: 220 20% 99%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+    
+    /* Couleur principale - Bleu professionnel moderne */
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    
+    /* Erreur exact #E74C3C */
+    --destructive: 6 78% 57%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221 83% 53%;
+    
+    /* Premium gradient colors - Violet sophistiqué */
+    --premium: 262 83% 58%;
+    --premium-foreground: 0 0% 100%;
+    --premium-gradient-start: 221 83% 53%;
+    --premium-gradient-end: 262 83% 58%;
+    
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    font-feature-settings: 'cv11', 'ss01';
+    font-variation-settings: 'opsz' 32;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(253,16%,7%,0) 0, transparent 50%), 
+      radial-gradient(at 50% 0%, hsla(225,39%,30%,0) 0, transparent 50%), 
+      radial-gradient(at 100% 0%, hsla(339,49%,30%,0) 0, transparent 50%);
+  }
+}
+
+@layer components {
+  /* Container responsive - max 1200px */
+  .baclib-container {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+    max-width: 1200px;
+  }
+
+  /* Card style BacLib moderne */
+  .baclib-card {
+    @apply bg-card rounded-xl border shadow-sm transition-all duration-300;
+  }
+
+  .baclib-card:hover {
+    @apply shadow-md border-primary/20;
+    transform: translateY(-2px);
+  }
+
+  /* Card interactive avec effet élévation */
+  .baclib-card-interactive {
+    @apply baclib-card cursor-pointer relative overflow-hidden;
+  }
+
+  .baclib-card-interactive::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom right, rgba(255,255,255,0.4), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .baclib-card-interactive:hover::before {
+    opacity: 1;
+  }
+
+  /* Header fixe moderne */
+  .baclib-header {
+    @apply fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b;
+    height: 64px;
+  }
+
+  /* Main content avec offset header */
+  .baclib-main {
+    padding-top: 64px;
+    min-height: 100vh;
+  }
+
+  /* Page wrapper */
+  .baclib-page {
+    @apply py-8 sm:py-12;
+  }
+
+  /* Premium gradient background */
+  .baclib-premium-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--premium-gradient-start)) 0%,
+      hsl(var(--premium-gradient-end)) 100%
+    );
+  }
+
+  /* Subtle gradient text */
+  .baclib-gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-violet-600;
+  }
+
+  /* Button glow effect */
+  .baclib-button-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .baclib-button-glow::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+    transform: scale(0);
+    transition: transform 0.6s ease-out;
+    pointer-events: none;
+  }
+
+  .baclib-button-glow:hover::after {
+    transform: scale(1);
+  }
+
+  /* Dot pattern background */
+  .baclib-dot-pattern {
+    background-image: radial-gradient(circle, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  
+  /* Bento Grid Card */
+  .baclib-bento-card {
+    @apply relative overflow-hidden rounded-3xl border bg-background p-6 shadow-sm transition-all duration-300 hover:shadow-lg hover:border-primary/20;
+  }
+  
+  .baclib-bento-card-bg {
+    @apply absolute inset-0 opacity-10 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px];
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .text-error {
+    color: #E74C3C;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  
+  .animate-in {
+    animation-duration: 0.4s;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+}
